@@ -1,8 +1,7 @@
-# suicide_pipeline.py
-
 import pandas as pd
 import joblib
 import re
+import os
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
@@ -10,15 +9,12 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report
 
-
-### 1. Custom Text Cleaner
 class TextCleaner(BaseEstimator, TransformerMixin):
     def fit(self, X, y=None):
         return self
 
     def transform(self, X):
         return [self.clean_text(text) for text in X]
-
 
     @staticmethod
     def clean_text(text):
@@ -28,9 +24,7 @@ class TextCleaner(BaseEstimator, TransformerMixin):
         text = re.sub(r"\s+", " ", text).strip()        # Normalize whitespace
         return text
 
-
-### 2. Load and Prepare Dataset
-df = pd.read_csv("../Suicide_Detection.csv")  # Adjust path as needed
+df = pd.read_csv(r"C:/NLP_Project/scribethoughts/backend/Suicide_Detection.csv")  # Adjust path as needed
 df = df[["text", "class"]].dropna()
 
 df["label"] = df["class"].map({
@@ -42,8 +36,6 @@ X_train, X_test, y_train, y_test = train_test_split(
     df["text"], df["label"], test_size=0.2, random_state=42, stratify=df["label"]
 )
 
-
-### 3. Build Pipeline
 pipeline = Pipeline([
     ("cleaner", TextCleaner()),
     ("vectorizer", TfidfVectorizer(
@@ -57,23 +49,20 @@ pipeline = Pipeline([
     ))
 ])
 
-
-### 4. Train Model
 pipeline.fit(X_train, y_train)
 
-### 5. Save Pipeline
-joblib.dump(pipeline, "suicide_detection_pipeline.pkl")
-print("✅ Full pipeline saved as suicide_detection_pipeline.pkl")
+model_path = "C:/NLP_Project/scribethoughts/backend/suicide_detection_pipeline.pkl"
+joblib.dump(pipeline, model_path)
+print(f"✅ Full pipeline saved as {model_path}")
 
 
-### 6. Evaluate
 y_pred = pipeline.predict(X_test)
 print("\n🧪 Evaluation:")
 print("Accuracy:", accuracy_score(y_test, y_pred))
 print(classification_report(y_test, y_pred, target_names=["non-suicide", "suicide"]))
 
 
-### 7. Test Custom Sentences
+
 test_sentences = [
     "I want to die",
     "Life is good and I am happy",

@@ -24,7 +24,7 @@ suicide_model = None
 async def startup_event():
     global suicide_model
     sys.modules['__main__'].TextCleaner = text_cleaner.TextCleaner
-    suicide_model = joblib.load("/home/anish/tailwind-init/backend/suicide_detection_pipeline.pkl")
+    suicide_model = joblib.load(r"suicide_detection_pipeline.pkl")
     print("Suicide detection model loaded.")
 
 summarizer = pipeline("summarization", model="facebook/bart-large-cnn")

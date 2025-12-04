@@ -1,3 +1,4 @@
+# In the same folder as your training script
 import re
 from sklearn.base import BaseEstimator, TransformerMixin
 

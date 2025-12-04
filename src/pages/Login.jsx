@@ -65,7 +65,7 @@ export default function Login() {
       }
 
       // NEW: Determine role based on email
-      const isTherapist = email.toLowerCase().endsWith('@t.com');
+      const isTherapist = email.toLowerCase().endsWith('@therapist.com');
       const role = isTherapist ? 'therapist' : 'user';
 
       // NEW: Validation for regular users
@@ -125,7 +125,7 @@ export default function Login() {
   };
 
   // NEW: Determine if the therapist selector should be visible
-  const showTherapistSelector = activeTab === "signup" && !email.toLowerCase().endsWith('@t.com');
+  const showTherapistSelector = activeTab === "signup" && !email.toLowerCase().endsWith('@therapist.com');
 
   return (
     <div className="min-h-screen bg-gray-900 text-white flex items-center justify-center p-4">
